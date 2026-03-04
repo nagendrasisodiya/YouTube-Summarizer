@@ -1,7 +1,7 @@
 from langchain_classic.chains.llm import LLMChain
-from Y_transcripting_processing import *
+from youtube_transcription_and_processing import *
 from prompt_templates import *
-from llm_embeddings_chunking import *
+from initial_setup_for_llm import *
 
 def summary_chain(llm, prompt, verbose=True):
     return LLMChain(llm=llm, prompt=prompt, verbose=verbose)
@@ -33,8 +33,10 @@ def genrate_answer(question, faiss_index, qa_chain, k=4):
     return clean_answer
 
 
+
 processed_transcript=""
 def summarize_video(video_url):
+    # fetching transcript and processing
     global fetched_transcript, processed_transcript
     if video_url:
         fetched_transcript=get_transcript(video_url)
@@ -43,16 +45,26 @@ def summarize_video(video_url):
         return "invalid url"
 
     if processed_transcript:
+        # fetching credentials
         model_id, credential, client, project_id=setup_credential()
         params=define_parameter()
+
+        # initializing model
         llm=initialize_model(model_id, credential, params)
+
+        # generating prompt
         summary_prompt=create_summary_prompt()
+
+        # creating llm chain
         chain = summary_chain(llm, summary_prompt)
         return chain.predict(transcript=processed_transcript)
     else:
         return "No transcript available for this video"
 
+
+
 def answer_question(video_url, user_question):
+    # fetching transcript and processing
     global fetched_transcript, processed_transcript
     if not processed_transcript:
         if video_url:
@@ -60,14 +72,22 @@ def answer_question(video_url, user_question):
             processed_transcript=process(fetched_transcript)
         else:
             return " provide a valid url"
+
     if processed_transcript and user_question:
+        # chunking transcript
         chunks=chunk_transcript(processed_transcript)
+
+        # fetching credentials
         model_id, credential, client, project_id = setup_credential()
         params = define_parameter()
+
+        # initializing model
         llm = initialize_model(model_id, credential, params)
 
+        # initializing embedding function and creating indexing
         embedding_model=setup_embedding_model(credential, project_id)
         faiss_index=create_faiss_index(chunks, embedding_model)
+
         qa_prompt=create_qa_prompt_template()
         qa_chain=summary_chain(llm, qa_prompt)
         answer=genrate_answer(user_question, faiss_index, qa_chain)

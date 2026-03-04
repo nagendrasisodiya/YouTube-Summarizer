@@ -20,11 +20,14 @@ def setup_credential():
     client = APIClient(credential)
     return model_id, credential, client, project_id
 
+
+
 def define_parameter():
     return {
         GenParams.DECODING_METHOD: DecodingMethods.GREEDY,
         GenParams.MAX_NEW_TOKENS:900,
     }
+
 
 def initialize_model(model_id, credentials, parameters):
     return WatsonxLLM(
@@ -43,6 +46,7 @@ def chunk_transcript(processed_transcript, chunk_size=200, chunk_overlap=20):
     chunks=text_splitter.split_text(processed_transcript)
     return chunks
 
+
 def setup_embedding_model(credential, project_id):
     return WatsonxEmbeddings(
         model_id="ibm/slate-30m-english-rtrvr-v2",
@@ -53,6 +57,7 @@ def setup_embedding_model(credential, project_id):
 def create_faiss_index(chunks, embedding_model):
     # creating a faiss index from text chunks using specified embedding model
     return FAISS.from_texts(chunks, embedding_model)
+
 
 # Performing similarity search
 def retrieve(faiss_index, query, k=3):
