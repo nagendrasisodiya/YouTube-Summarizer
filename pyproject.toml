@@ -1,0 +1,27 @@
+[project]
+name = "youtube-summarizer"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "nagendrasisodiya",email = "3n3singh@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "youtube-transcript-api (>=1.2.4,<2.0.0)",
+    "faiss-cpu (>=1.13.2,<2.0.0)",
+    "langchain (>=1.2.10,<2.0.0)",
+    "langchain-community (>=0.4.1,<0.5.0)",
+    "ibm-watsonx-ai (>=1.5.3,<2.0.0)",
+    "langchain-ibm (>=1.0.4,<2.0.0)",
+    "gradio (>=6.8.0,<7.0.0)",
+    "huggingface-hub (>=1.5.0,<2.0.0)",
+    "langchain-text-splitters (>=1.1.1,<2.0.0)",
+    "langchain-core (>=1.2.17,<2.0.0)",
+    "load-dotenv (>=0.1.0,<0.2.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
